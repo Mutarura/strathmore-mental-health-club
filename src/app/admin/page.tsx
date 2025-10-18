@@ -1242,8 +1242,8 @@ export default function AdminPage() {
                       <input
                         type="text"
                         required
-                        value={leaderForm.year}
-                        onChange={(e) => setLeaderForm({ ...leaderForm, year: e.target.value })}
+                        value={clubCouncilForm.year}
+                        onChange={(e) => setClubCouncilForm({ ...clubCouncilForm, year: e.target.value })}
                         className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-su-blue"
                         placeholder="e.g., 4th Year Psychology"
                       />
@@ -1253,8 +1253,8 @@ export default function AdminPage() {
                       <input
                         type="email"
                         required
-                        value={leaderForm.email}
-                        onChange={(e) => setLeaderForm({ ...leaderForm, email: e.target.value })}
+                        value={clubCouncilForm.email}
+                        onChange={(e) => setClubCouncilForm({ ...clubCouncilForm, email: e.target.value })}
                         className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-su-blue"
                       />
                     </div>
