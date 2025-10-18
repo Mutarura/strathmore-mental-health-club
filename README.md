@@ -1,3 +1,4 @@
+
 # Strathmore Mental Health Club Website
 
 Official website for the Strathmore University Mental Health Club - promoting mental wellness and providing resources for the university community.
@@ -229,3 +230,6 @@ For technical support or questions:
 ---
 
 **Built with ❤️ for Strathmore University Mental Health Club**
+=======
+# strathmore-mental-health-club
+
