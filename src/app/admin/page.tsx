@@ -130,16 +130,10 @@ export default function AdminPage() {
     if (!error) setResources(data || []);
   };
 
-  const fetchCounselors = async () => {
+  const fetchClubCouncil = async () => {
     if (!supabase) return;
-    const { data, error } = await supabase.from('counselors').select('*').order('created_at', { ascending: false });
-    if (!error) setCounselors(data || []);
-  };
-
-  const fetchLeaders = async () => {
-    if (!supabase) return;
-    const { data, error } = await supabase.from('leaders').select('*').order('created_at', { ascending: false });
-    if (!error) setLeaders(data || []);
+    const { data, error } = await supabase.from('club_council').select('*').order('created_at', { ascending: false });
+    if (!error) setClubCouncil(data || []);
   };
 
   const fetchAboutContent = async () => {
