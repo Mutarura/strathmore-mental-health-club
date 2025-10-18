@@ -12,6 +12,12 @@ export default function PeerSupportPage() {
   useEffect(() => {
     async function fetchCounselors() {
       try {
+        if (!supabase) {
+          setCounselors(defaultCounselors);
+          setLoading(false);
+          return;
+        }
+
         const { data, error } = await supabase
           .from('counselors')
           .select('*')
