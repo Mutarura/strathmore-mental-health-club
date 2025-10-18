@@ -1219,8 +1219,8 @@ export default function AdminPage() {
                       <input
                         type="text"
                         required
-                        value={leaderForm.name}
-                        onChange={(e) => setLeaderForm({ ...leaderForm, name: e.target.value })}
+                        value={clubCouncilForm.name}
+                        onChange={(e) => setClubCouncilForm({ ...clubCouncilForm, name: e.target.value })}
                         className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-su-blue"
                       />
                     </div>
@@ -1229,8 +1229,8 @@ export default function AdminPage() {
                       <input
                         type="text"
                         required
-                        value={leaderForm.role}
-                        onChange={(e) => setLeaderForm({ ...leaderForm, role: e.target.value })}
+                        value={clubCouncilForm.role}
+                        onChange={(e) => setClubCouncilForm({ ...clubCouncilForm, role: e.target.value })}
                         className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-su-blue"
                         placeholder="e.g., President, Vice President, Secretary"
                       />
