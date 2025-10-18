@@ -64,6 +64,7 @@ export default function EventsPage() {
   const fetchEvents = async () => {
     try {
       if (!supabase) {
+        setEvents(DEFAULT_EVENTS);
         setLoading(false);
         return;
       }
@@ -75,11 +76,13 @@ export default function EventsPage() {
 
       if (error) {
         console.error('Error fetching events:', error);
+        setEvents(DEFAULT_EVENTS);
       } else {
-        setEvents(data || []);
+        setEvents(data && data.length > 0 ? data : DEFAULT_EVENTS);
       }
     } catch (error) {
       console.error('Error:', error);
+      setEvents(DEFAULT_EVENTS);
     } finally {
       setLoading(false);
     }
