@@ -157,37 +157,56 @@ export default function AboutPage() {
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {teamMembers.map((member) => (
-              <div key={member.id} className="text-center p-6 border border-gray-200 rounded-lg hover:shadow-md transition-shadow">
-                <div className="relative w-24 h-24 mx-auto mb-4">
-                  <div className="w-full h-full bg-gradient-to-br from-su-blue to-su-red rounded-full flex items-center justify-center">
-                    <span className="text-white font-bold text-lg">
+              <div key={member.id} className="bg-white rounded-lg shadow-md p-8 hover:shadow-lg transition-shadow border border-gray-100">
+                <div className="relative w-28 h-28 mx-auto mb-6">
+                  <div className="w-full h-full bg-gradient-to-br from-su-blue to-su-red rounded-full flex items-center justify-center shadow-md">
+                    <span className="text-white font-bold text-xl">
                       {member.name.split(' ').map(n => n[0]).join('')}
                     </span>
                   </div>
                 </div>
-                <h3 className="text-xl font-semibold text-gray-900 mb-1">{member.name}</h3>
-                <p className="text-su-blue font-medium mb-2">{member.role}</p>
-                <p className="text-gray-600 text-sm mb-4">{member.bio}</p>
+                <h3 className="text-xl font-bold text-gray-900 mb-1 text-center">{member.name}</h3>
+                <p className="text-su-blue font-semibold mb-3 text-center">{member.role}</p>
+                <p className="text-gray-600 text-sm mb-4 text-center leading-relaxed">{member.bio}</p>
                 {member.email && (
-                  <a href={`mailto:${member.email}`} className="text-su-blue hover:underline text-sm flex items-center justify-center mb-2">
-                    <EmailIcon className="w-4 h-4 mr-1" />
-                    {member.email}
-                  </a>
+                  <div className="border-t pt-4">
+                    <a href={`mailto:${member.email}`} className="text-su-blue hover:text-blue-700 text-sm flex items-center justify-center font-medium">
+                      <EmailIcon className="w-4 h-4 mr-2" />
+                      {member.email}
+                    </a>
+                  </div>
                 )}
               </div>
             ))}
           </div>
         </div>
 
+        {/* Values Section */}
+        {aboutContent?.values && aboutContent.values.length > 0 && (
+          <div className="my-20">
+            <div className="text-center mb-12">
+              <h2 className="text-3xl font-bold text-su-blue mb-2">Our Values</h2>
+              <p className="text-gray-600">What guides our mission and actions</p>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
+              {aboutContent.values.map((value, index) => (
+                <div key={index} className="bg-su-blue text-white rounded-lg p-6 text-center hover:bg-blue-800 transition-colors">
+                  <p className="font-semibold text-lg">{value}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
         {/* Contact Section */}
-        <div className="text-center">
-          <h2 className="text-2xl font-bold text-su-blue mb-6">Get Involved</h2>
-          <p className="text-gray-600 max-w-2xl mx-auto mb-8">
+        <div className="bg-gradient-to-r from-su-red to-red-700 text-white py-16 rounded-lg text-center mb-12">
+          <h2 className="text-3xl font-bold mb-4">Get Involved</h2>
+          <p className="text-lg text-red-50 max-w-2xl mx-auto mb-8">
             Interested in joining our team or volunteering? We're always looking for passionate students to help us make a difference.
           </p>
-          <a 
+          <a
             href="mailto:mentalhealth@strathmore.edu"
-            className="bg-su-red text-white px-8 py-3 rounded-md hover:bg-red-700 transition-colors inline-flex items-center"
+            className="bg-white text-su-red px-8 py-3 rounded-md hover:bg-gray-100 transition-colors inline-flex items-center font-semibold"
           >
             <EmailIcon className="w-5 h-5 mr-2" />
             Contact Us to Get Involved
