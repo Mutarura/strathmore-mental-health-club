@@ -101,6 +101,11 @@ export default function AdminPage() {
   const [editingItem, setEditingItem] = useState<any>(null);
 
   useEffect(() => {
+    if (!supabase) {
+      setLoading(false);
+      return;
+    }
+
     // Check current user
     supabase.auth.getUser().then(({ data: { user } }) => {
       setUser(user);
