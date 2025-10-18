@@ -148,8 +148,8 @@ export default function AdminPage() {
     if (!error) setFooterContent(data);
   };
 
-  // Leader CRUD operations
-  const handleLeaderSubmit = async (e: React.FormEvent) => {
+  // Club Council CRUD operations
+  const handleClubCouncilSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!supabase) {
       setMessage('Database not configured');
@@ -159,37 +159,37 @@ export default function AdminPage() {
     try {
       if (editingItem) {
         const { error } = await supabase
-          .from('leaders')
-          .update(leaderForm)
+          .from('club_council')
+          .update(clubCouncilForm)
           .eq('id', editingItem.id);
         if (!error) {
-          setMessage('Leader updated successfully!');
+          setMessage('Club Council member updated successfully!');
           setEditingItem(null);
         }
       } else {
-        const { data, error } = await supabase.from('leaders').insert([leaderForm]).select();
+        const { data, error } = await supabase.from('club_council').insert([clubCouncilForm]).select();
         if (!error && data) {
-          setLeaders([data[0], ...leaders]);
-          setMessage('Leader added successfully!');
+          setClubCouncil([data[0], ...clubCouncil]);
+          setMessage('Club Council member added successfully!');
         }
       }
 
-      setLeaderForm({ name: '', role: '', bio: '', year: '', email: '', linkedin_url: '', photo_url: '' });
-      setShowLeaderForm(false);
-      fetchLeaders();
+      setClubCouncilForm({ name: '', role: '', bio: '', year: '', email: '', linkedin_url: '', photo_url: '' });
+      setShowClubCouncilForm(false);
+      fetchClubCouncil();
       fetchStats();
     } catch (error) {
-      setMessage('Error saving leader');
+      setMessage('Error saving club council member');
     }
   };
 
-  const deleteLeader = async (id: string) => {
+  const deleteClubCouncilMember = async (id: string) => {
     if (!supabase) return;
-    if (confirm('Are you sure you want to delete this leader?')) {
-      const { error } = await supabase.from('leaders').delete().eq('id', id);
+    if (confirm('Are you sure you want to delete this club council member?')) {
+      const { error } = await supabase.from('club_council').delete().eq('id', id);
       if (!error) {
-        setMessage('Leader deleted successfully!');
-        fetchLeaders();
+        setMessage('Club Council member deleted successfully!');
+        fetchClubCouncil();
         fetchStats();
       }
     }
