@@ -17,6 +17,35 @@ export default function AboutPage() {
 
   const fetchAboutContent = async () => {
     try {
+      if (!supabase) {
+        // Default about content
+        setAboutContent({
+          id: 1,
+          mission: 'To promote mental health awareness and provide support for all students at Strathmore University.',
+          vision: 'A campus community where mental health is prioritized, stigma is eliminated, and all students have access to the support they need.',
+          history: 'The Strathmore Mental Health Club was founded in 2020 by a group of passionate students who recognized the need for greater mental health awareness and support on campus.',
+          values: ['Compassion', 'Confidentiality', 'Inclusivity', 'Education', 'Advocacy'],
+          created_at: new Date().toISOString(),
+          updated_at: new Date().toISOString()
+        });
+
+        // Default team members
+        setTeamMembers([
+          {
+            id: '1',
+            name: 'Jane Doe',
+            role: 'President',
+            bio: 'Psychology student passionate about mental health advocacy.',
+            photo_url: '/images/team-1.jpg',
+            email: 'jane.doe@strathmore.edu',
+            linkedin_url: 'https://linkedin.com/in/jane-doe',
+            created_at: new Date().toISOString()
+          }
+        ]);
+        setLoading(false);
+        return;
+      }
+
       // Fetch about page content
       const { data: aboutData, error: aboutError } = await supabase
         .from('about_content')
@@ -31,7 +60,7 @@ export default function AboutPage() {
 
       if (aboutError || teamError) {
         console.error('Error fetching about content:', aboutError || teamError);
-        
+
         // Default about content
         setAboutContent({
           id: 1,
@@ -42,7 +71,7 @@ export default function AboutPage() {
           created_at: new Date().toISOString(),
           updated_at: new Date().toISOString()
         });
-        
+
         // Default team members
         setTeamMembers([
           {
