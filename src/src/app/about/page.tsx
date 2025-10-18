@@ -13,6 +13,11 @@ export default function AboutPage() {
   useEffect(() => {
     async function fetchAboutContent() {
       try {
+        if (!supabase) {
+          setLoading(false);
+          return;
+        }
+
         // Fetch about page content
         const { data: aboutData, error: aboutError } = await supabase
           .from('about_content')
