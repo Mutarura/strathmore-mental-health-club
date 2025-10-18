@@ -62,6 +62,7 @@ export default function ResourcesPage() {
   const fetchResources = async () => {
     try {
       if (!supabase) {
+        setResources(DEFAULT_RESOURCES);
         setLoading(false);
         return;
       }
@@ -73,11 +74,13 @@ export default function ResourcesPage() {
 
       if (error) {
         console.error('Error fetching resources:', error);
+        setResources(DEFAULT_RESOURCES);
       } else {
-        setResources(data || []);
+        setResources(data && data.length > 0 ? data : DEFAULT_RESOURCES);
       }
     } catch (error) {
       console.error('Error:', error);
+      setResources(DEFAULT_RESOURCES);
     } finally {
       setLoading(false);
     }
