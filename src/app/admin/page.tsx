@@ -521,19 +521,8 @@ export default function AdminPage() {
         });
         setShowResourceForm(true);
         break;
-      case 'counselor':
-        setCounselorForm({
-          name: item.name,
-          year: item.year,
-          bio: item.bio,
-          specializations: Array.isArray(item.specializations) ? item.specializations.join(', ') : item.specializations,
-          email: item.email,
-          photo_url: item.photo_url || ''
-        });
-        setShowCounselorForm(true);
-        break;
-      case 'leader':
-        setLeaderForm({
+      case 'clubcouncil':
+        setClubCouncilForm({
           name: item.name,
           role: item.role,
           bio: item.bio,
@@ -542,7 +531,7 @@ export default function AdminPage() {
           linkedin_url: item.linkedin_url || '',
           photo_url: item.photo_url || ''
         });
-        setShowLeaderForm(true);
+        setShowClubCouncilForm(true);
         break;
     }
   };
