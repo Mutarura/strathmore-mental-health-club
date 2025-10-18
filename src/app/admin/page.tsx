@@ -1263,8 +1263,8 @@ export default function AdminPage() {
                     <label className="block text-sm font-medium text-gray-700 mb-1">Bio</label>
                     <textarea
                       required
-                      value={leaderForm.bio}
-                      onChange={(e) => setLeaderForm({ ...leaderForm, bio: e.target.value })}
+                      value={clubCouncilForm.bio}
+                      onChange={(e) => setClubCouncilForm({ ...clubCouncilForm, bio: e.target.value })}
                       className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-su-blue"
                       rows={4}
                       placeholder="Brief biography and background"
@@ -1275,8 +1275,8 @@ export default function AdminPage() {
                       <label className="block text-sm font-medium text-gray-700 mb-1">LinkedIn URL (Optional)</label>
                       <input
                         type="url"
-                        value={leaderForm.linkedin_url}
-                        onChange={(e) => setLeaderForm({ ...leaderForm, linkedin_url: e.target.value })}
+                        value={clubCouncilForm.linkedin_url}
+                        onChange={(e) => setClubCouncilForm({ ...clubCouncilForm, linkedin_url: e.target.value })}
                         className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-su-blue"
                         placeholder="https://linkedin.com/in/username"
                       />
@@ -1285,8 +1285,8 @@ export default function AdminPage() {
                       <label className="block text-sm font-medium text-gray-700 mb-1">Photo URL (Optional)</label>
                       <input
                         type="url"
-                        value={leaderForm.photo_url}
-                        onChange={(e) => setLeaderForm({ ...leaderForm, photo_url: e.target.value })}
+                        value={clubCouncilForm.photo_url}
+                        onChange={(e) => setClubCouncilForm({ ...clubCouncilForm, photo_url: e.target.value })}
                         className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-su-blue"
                         placeholder="https://example.com/photo.jpg"
                       />
