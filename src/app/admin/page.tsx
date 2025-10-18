@@ -1297,12 +1297,12 @@ export default function AdminPage() {
                       type="submit"
                       className="bg-su-blue text-white px-4 py-2 rounded-md hover:bg-blue-700"
                     >
-                      {editingItem ? 'Update Leader' : 'Add Leader'}
+                      {editingItem ? 'Update Member' : 'Add Member'}
                     </button>
                     <button
                       type="button"
                       onClick={() => {
-                        setShowLeaderForm(false);
+                        setShowClubCouncilForm(false);
                         setEditingItem(null);
                       }}
                       className="bg-gray-300 text-gray-700 px-4 py-2 rounded-md hover:bg-gray-400"
