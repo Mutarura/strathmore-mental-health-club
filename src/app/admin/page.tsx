@@ -125,36 +125,43 @@ export default function AdminPage() {
 
   // Fetch functions
   const fetchQuotes = async () => {
+    if (!supabase) return;
     const { data, error } = await supabase.from('quotes').select('*').order('created_at', { ascending: false });
     if (!error) setQuotes(data || []);
   };
 
   const fetchEvents = async () => {
+    if (!supabase) return;
     const { data, error } = await supabase.from('events').select('*').order('created_at', { ascending: false });
     if (!error) setEvents(data || []);
   };
 
   const fetchResources = async () => {
+    if (!supabase) return;
     const { data, error } = await supabase.from('resources').select('*').order('created_at', { ascending: false });
     if (!error) setResources(data || []);
   };
 
   const fetchCounselors = async () => {
+    if (!supabase) return;
     const { data, error } = await supabase.from('counselors').select('*').order('created_at', { ascending: false });
     if (!error) setCounselors(data || []);
   };
 
   const fetchLeaders = async () => {
+    if (!supabase) return;
     const { data, error } = await supabase.from('leaders').select('*').order('created_at', { ascending: false });
     if (!error) setLeaders(data || []);
   };
 
   const fetchAboutContent = async () => {
+    if (!supabase) return;
     const { data, error } = await supabase.from('about').select('*').single();
     if (!error) setAboutContent(data);
   };
 
   const fetchFooterContent = async () => {
+    if (!supabase) return;
     const { data, error } = await supabase.from('footer').select('*').single();
     if (!error) setFooterContent(data);
   };
