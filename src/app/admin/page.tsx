@@ -498,13 +498,14 @@ export default function AdminPage() {
 
   // About Content Update
   const handleAboutUpdate = async (field: string, value: any) => {
+    if (!supabase) return;
     try {
       const updateData = { [field]: value };
       const { error } = await supabase
         .from('about_content')
         .upsert(updateData)
         .eq('id', aboutContent?.id || 1);
-      
+
       if (!error) {
         setMessage(`${field} updated successfully!`);
         fetchAboutContent();
@@ -516,13 +517,14 @@ export default function AdminPage() {
 
   // Footer Contact Update
   const handleFooterUpdate = async (field: string, value: string) => {
+    if (!supabase) return;
     try {
       const updateData = { [field]: value };
       const { error } = await supabase
         .from('footer_contact')
         .upsert(updateData)
         .eq('id', footerContent?.id || 1);
-      
+
       if (!error) {
         setMessage(`${field} updated successfully!`);
         fetchFooterContent();
@@ -534,6 +536,11 @@ export default function AdminPage() {
 
   const handleSignIn = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!supabase) {
+      setMessage('Database not configured');
+      return;
+    }
+
     setAuthLoading(true);
     setMessage('');
 
@@ -554,6 +561,7 @@ export default function AdminPage() {
   };
 
   const handleSignOut = async () => {
+    if (!supabase) return;
     await supabase.auth.signOut();
   };
 
