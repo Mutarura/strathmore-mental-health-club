@@ -1190,29 +1190,29 @@ export default function AdminPage() {
           </div>
         )}
 
-        {/* Leaders Tab */}
-        {activeTab === 'leaders' && (
+        {/* Club Council Tab */}
+        {activeTab === 'clubcouncil' && (
           <div>
             <div className="flex justify-between items-center mb-6">
-              <h2 className="text-2xl font-bold text-gray-900">Manage Leaders</h2>
+              <h2 className="text-2xl font-bold text-gray-900">Manage Club Council Members</h2>
               <button
                 onClick={() => {
-                  setShowLeaderForm(true);
+                  setShowClubCouncilForm(true);
                   setEditingItem(null);
-                  setLeaderForm({ name: '', role: '', bio: '', year: '', email: '', linkedin_url: '', photo_url: '' });
+                  setClubCouncilForm({ name: '', role: '', bio: '', year: '', email: '', linkedin_url: '', photo_url: '' });
                 }}
                 className="bg-su-blue text-white px-4 py-2 rounded-md hover:bg-blue-700"
               >
-                Add New Leader
+                Add New Member
               </button>
             </div>
 
-            {showLeaderForm && (
+            {showClubCouncilForm && (
               <div className="bg-white rounded-lg shadow-md p-6 mb-6">
                 <h3 className="text-lg font-semibold mb-4">
-                  {editingItem ? 'Edit Leader' : 'Add New Leader'}
+                  {editingItem ? 'Edit Club Council Member' : 'Add New Club Council Member'}
                 </h3>
-                <form onSubmit={handleLeaderSubmit} className="space-y-4">
+                <form onSubmit={handleClubCouncilSubmit} className="space-y-4">
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
                       <label className="block text-sm font-medium text-gray-700 mb-1">Name</label>
