@@ -16,20 +16,26 @@ export default function AdminPage() {
   // Check if user is already logged in
   useEffect(() => {
     const checkSession = async () => {
+      if (!supabase) return;
       const { data, error } = await supabase.auth.getSession();
       if (data.session) {
         setIsAuthenticated(true);
       }
     };
-    
+
     checkSession();
   }, []);
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!supabase) {
+      setMessage('Database not configured');
+      return;
+    }
+
     setLoading(true);
     setMessage('');
-    
+
     try {
       const { data, error } = await supabase.auth.signInWithPassword({
         email,
