@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react';
 import { supabase } from '../../lib/supabase';
 import { User } from '@supabase/supabase-js';
 import Image from 'next/image';
-import type { Event, Resource, Counselor, Quote, About, Footer, Leader } from '../../types/database.types';
+import type { Event, Resource, Quote, AboutContent, Footer, ClubCouncilMember } from '../../types/database.types';
 import { 
   HomeIcon, 
   ChatIcon, 
@@ -20,10 +20,9 @@ import {
 interface AdminStats {
   totalEvents: number;
   totalResources: number;
-  totalCounselors: number;
   totalUsers: number;
   totalQuotes: number;
-  totalLeaders: number;
+  totalClubCouncil: number;
 }
 
 export default function AdminPage() {
@@ -39,10 +38,9 @@ export default function AdminPage() {
   const [stats, setStats] = useState<AdminStats>({
     totalEvents: 0,
     totalResources: 0,
-    totalCounselors: 0,
     totalUsers: 0,
     totalQuotes: 0,
-    totalLeaders: 0
+    totalClubCouncil: 0
   });
 
   // Active tab state
@@ -52,17 +50,15 @@ export default function AdminPage() {
   const [quotes, setQuotes] = useState<Quote[]>([]);
   const [events, setEvents] = useState<Event[]>([]);
   const [resources, setResources] = useState<Resource[]>([]);
-  const [counselors, setCounselors] = useState<Counselor[]>([]);
-  const [leaders, setLeaders] = useState<Leader[]>([]);
-  const [aboutContent, setAboutContent] = useState<About | null>(null);
+  const [clubCouncil, setClubCouncil] = useState<ClubCouncilMember[]>([]);
+  const [aboutContent, setAboutContent] = useState<AboutContent | null>(null);
   const [footerContent, setFooterContent] = useState<Footer | null>(null);
 
   // Form visibility states
   const [showQuoteForm, setShowQuoteForm] = useState(false);
   const [showEventForm, setShowEventForm] = useState(false);
   const [showResourceForm, setShowResourceForm] = useState(false);
-  const [showCounselorForm, setShowCounselorForm] = useState(false);
-  const [showLeaderForm, setShowLeaderForm] = useState(false);
+  const [showClubCouncilForm, setShowClubCouncilForm] = useState(false);
 
   // Form data states
   const [quoteForm, setQuoteForm] = useState({ text: '', author: '' });
@@ -73,21 +69,13 @@ export default function AdminPage() {
     location: '', 
     image_url: '' 
   });
-  const [resourceForm, setResourceForm] = useState({ 
-    title: '', 
-    description: '', 
-    category: '', 
-    content: '' 
+  const [resourceForm, setResourceForm] = useState({
+    title: '',
+    description: '',
+    category: '',
+    content: ''
   });
-  const [counselorForm, setCounselorForm] = useState({ 
-    name: '', 
-    year: '', 
-    bio: '', 
-    specializations: '', 
-    email: '', 
-    photo_url: '' 
-  });
-  const [leaderForm, setLeaderForm] = useState({
+  const [clubCouncilForm, setClubCouncilForm] = useState({
     name: '',
     role: '',
     bio: '',
