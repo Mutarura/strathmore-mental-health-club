@@ -222,6 +222,7 @@ export default function AdminPage() {
   }, [user]);
 
   const fetchStats = async () => {
+    if (!supabase) return;
     try {
       const [eventsRes, resourcesRes, counselorsRes, quotesRes, leadersRes] = await Promise.all([
         supabase.from('events').select('id', { count: 'exact' }),
