@@ -247,6 +247,11 @@ export default function AdminPage() {
 
   const handleSignUp = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!supabase) {
+      setMessage('Database not configured');
+      return;
+    }
+
     if (password !== confirmPassword) {
       setMessage('Passwords do not match');
       return;
