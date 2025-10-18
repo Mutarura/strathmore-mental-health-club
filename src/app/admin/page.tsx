@@ -425,61 +425,6 @@ export default function AdminPage() {
     }
   };
 
-  // CRUD Operations for Counselors
-  const handleCounselorSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!supabase) {
-      setMessage('Database not configured');
-      return;
-    }
-
-    try {
-      const counselorData = {
-        ...counselorForm,
-        specializations: counselorForm.specializations.split(',').map(s => s.trim())
-      };
-
-      if (editingItem) {
-        const { error } = await supabase
-          .from('counselors')
-          .update(counselorData)
-          .eq('id', editingItem.id);
-        if (!error) {
-          setMessage('Counselor updated successfully!');
-          setEditingItem(null);
-          // Fetch updated counselors to refresh the UI
-          await fetchCounselors();
-          await fetchStats();
-        }
-      } else {
-        const { data, error } = await supabase.from('counselors').insert([counselorData]).select();
-        if (!error && data) {
-          // Update local state with the new counselor
-          setCounselors([data[0], ...counselors]);
-          setMessage('Counselor added successfully!');
-          // Refresh stats
-          await fetchStats();
-        }
-      }
-
-      setCounselorForm({ name: '', year: '', bio: '', specializations: '', email: '', photo_url: '' });
-      setShowCounselorForm(false);
-    } catch (error) {
-      setMessage('Error saving counselor');
-    }
-  };
-
-  const deleteCounselor = async (id: string) => {
-    if (!supabase) return;
-    if (confirm('Are you sure you want to delete this counselor?')) {
-      const { error } = await supabase.from('counselors').delete().eq('id', id);
-      if (!error) {
-        setMessage('Counselor deleted successfully!');
-        fetchCounselors();
-        fetchStats();
-      }
-    }
-  };
 
   // About Content Update
   const handleAboutUpdate = async (field: string, value: any) => {
