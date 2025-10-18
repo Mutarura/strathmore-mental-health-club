@@ -16,6 +16,11 @@ export default function ResourcesPage() {
 
   const fetchResources = async () => {
     try {
+      if (!supabase) {
+        setLoading(false);
+        return;
+      }
+
       const { data, error } = await supabase
         .from('resources')
         .select('*')
