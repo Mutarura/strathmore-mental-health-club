@@ -682,8 +682,8 @@ export default function AdminPage() {
                     <PeopleIcon className="w-6 h-6" />
                   </div>
                   <div className="ml-4">
-                    <p className="text-sm font-medium text-gray-600">Total Leaders</p>
-                    <p className="text-2xl font-bold text-gray-900">{stats.totalLeaders}</p>
+                    <p className="text-sm font-medium text-gray-600">Club Council Members</p>
+                    <p className="text-2xl font-bold text-gray-900">{stats.totalClubCouncil}</p>
                   </div>
                 </div>
               </div>
