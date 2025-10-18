@@ -286,8 +286,13 @@ export default function AdminPage() {
 
   const handleQuoteSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!supabase) {
+      setMessage('Database not configured');
+      return;
+    }
+
     setAuthLoading(true);
-    
+
     try {
       if (editingItem) {
         const { error } = await supabase
@@ -311,7 +316,7 @@ export default function AdminPage() {
           await fetchStats();
         }
       }
-      
+
       setQuoteForm({ text: '', author: '' });
       setShowQuoteForm(false);
     } catch (error) {
@@ -323,6 +328,7 @@ export default function AdminPage() {
   };
 
   const deleteQuote = async (id: string) => {
+    if (!supabase) return;
     if (confirm('Are you sure you want to delete this quote?')) {
       const { error } = await supabase.from('quotes').delete().eq('id', id);
       if (!error) {
