@@ -61,6 +61,21 @@ export default function QuoteCarousel() {
       text: "You don't have to be positive all the time. It's perfectly okay to feel sad, angry, annoyed, frustrated, scared and anxious.",
       author: "Lori Deschene",
     },
+    {
+      id: 3,
+      text: "Healing doesn't mean the damage never existed. It means the damage no longer controls our lives.",
+      author: "Akshay Dubey",
+    },
+    {
+      id: 4,
+      text: "Your mental health is a priority, not a luxury. Take care of yourself with the same dedication you give to others.",
+      author: "Unknown",
+    },
+    {
+      id: 5,
+      text: "It's okay to not be okay. But it's not okay to stay that way. Seek help, reach out, and remember you're not alone.",
+      author: "Strathmore Mental Health Club",
+    },
   ];
 
   const displayQuotes = quotes.length > 0 ? quotes : defaultQuotes;
