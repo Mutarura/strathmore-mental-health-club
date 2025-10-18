@@ -341,6 +341,11 @@ export default function AdminPage() {
 
   const handleEventSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!supabase) {
+      setMessage('Database not configured');
+      return;
+    }
+
     try {
       if (editingItem) {
         const { error } = await supabase
@@ -364,7 +369,7 @@ export default function AdminPage() {
           await fetchStats();
         }
       }
-      
+
       setEventForm({ title: '', description: '', date: '', location: '', image_url: '' });
       setShowEventForm(false);
     } catch (error) {
@@ -373,6 +378,7 @@ export default function AdminPage() {
   };
 
   const deleteEvent = async (id: string) => {
+    if (!supabase) return;
     if (confirm('Are you sure you want to delete this event?')) {
       const { error } = await supabase.from('events').delete().eq('id', id);
       if (!error) {
