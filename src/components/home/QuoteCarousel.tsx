@@ -12,6 +12,11 @@ export default function QuoteCarousel() {
   useEffect(() => {
     async function fetchQuotes() {
       try {
+        if (!supabase) {
+          setLoading(false);
+          return;
+        }
+
         const { data, error } = await supabase
           .from('quotes')
           .select('*')
