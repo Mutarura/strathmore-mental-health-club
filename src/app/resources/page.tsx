@@ -6,6 +6,51 @@ import Image from 'next/image';
 import type { Resource } from '../../types/database.types';
 import { BookIcon, DocumentIcon } from '../../components/icons';
 
+const DEFAULT_RESOURCES: Resource[] = [
+  {
+    id: '1',
+    title: 'Understanding Anxiety and Panic Attacks',
+    category: 'Guide',
+    description: 'A comprehensive guide to understanding anxiety, recognizing panic attacks, and practical coping strategies you can use immediately.',
+    created_at: new Date().toISOString(),
+  },
+  {
+    id: '2',
+    title: 'Managing Sleep and Mental Health',
+    category: 'Article',
+    description: 'Explore the deep connection between sleep quality and mental health, plus evidence-based tips for better sleep hygiene.',
+    created_at: new Date().toISOString(),
+  },
+  {
+    id: '3',
+    title: 'Mindfulness for Beginners',
+    category: 'Guide',
+    description: 'Start your mindfulness journey with step-by-step exercises designed for university students managing academic stress.',
+    created_at: new Date().toISOString(),
+  },
+  {
+    id: '4',
+    title: 'Building Healthy Relationships',
+    category: 'Article',
+    description: 'Learn about communication, boundaries, and creating meaningful connections that support your mental wellbeing.',
+    created_at: new Date().toISOString(),
+  },
+  {
+    id: '5',
+    title: 'Dealing with Depression',
+    category: 'Guide',
+    description: 'Understanding depression, recognizing symptoms, and discovering resources and professional help available to you.',
+    created_at: new Date().toISOString(),
+  },
+  {
+    id: '6',
+    title: 'Time Management for Student Wellness',
+    category: 'Article',
+    description: 'Master effective time management techniques that reduce stress and create space for self-care during your studies.',
+    created_at: new Date().toISOString(),
+  },
+];
+
 export default function ResourcesPage() {
   const [resources, setResources] = useState<Resource[]>([]);
   const [loading, setLoading] = useState(true);
