@@ -140,13 +140,20 @@ export default function AboutPage() {
           </div>
         </div>
 
+        {/* History Section */}
+        <div className="mb-20 bg-su-gold bg-opacity-5 rounded-lg p-8 border-l-4 border-su-gold">
+          <h2 className="text-2xl font-bold text-su-blue mb-4">Our Story</h2>
+          <p className="text-gray-700 leading-relaxed text-lg">{aboutContent?.history}</p>
+        </div>
+
         {/* Team Section */}
-        <div className="bg-white rounded-lg shadow-md p-8 mb-12">
-          <div className="text-center mb-8">
-            <div className="w-12 h-12 bg-su-blue bg-opacity-10 rounded-full flex items-center justify-center mx-auto mb-4">
-              <PeopleIcon className="w-6 h-6 text-su-blue" />
+        <div className="mb-20">
+          <div className="text-center mb-12">
+            <div className="w-16 h-16 bg-su-blue bg-opacity-10 rounded-full flex items-center justify-center mx-auto mb-4">
+              <PeopleIcon className="w-8 h-8 text-su-blue" />
             </div>
-            <h2 className="text-3xl font-bold text-su-blue mb-6">Meet Our Team</h2>
+            <h2 className="text-3xl font-bold text-su-blue mb-2">Meet Our Team</h2>
+            <p className="text-gray-600">The amazing people driving our mission forward</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {teamMembers.map((member) => (
