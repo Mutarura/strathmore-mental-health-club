@@ -169,6 +169,11 @@ export default function AdminPage() {
   // Leader CRUD operations
   const handleLeaderSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!supabase) {
+      setMessage('Database not configured');
+      return;
+    }
+
     try {
       if (editingItem) {
         const { error } = await supabase
@@ -186,7 +191,7 @@ export default function AdminPage() {
           setMessage('Leader added successfully!');
         }
       }
-      
+
       setLeaderForm({ name: '', role: '', bio: '', year: '', email: '', linkedin_url: '', photo_url: '' });
       setShowLeaderForm(false);
       fetchLeaders();
@@ -197,6 +202,7 @@ export default function AdminPage() {
   };
 
   const deleteLeader = async (id: string) => {
+    if (!supabase) return;
     if (confirm('Are you sure you want to delete this leader?')) {
       const { error } = await supabase.from('leaders').delete().eq('id', id);
       if (!error) {
