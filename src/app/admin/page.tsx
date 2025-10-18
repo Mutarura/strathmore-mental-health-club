@@ -443,6 +443,11 @@ export default function AdminPage() {
   // CRUD Operations for Counselors
   const handleCounselorSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!supabase) {
+      setMessage('Database not configured');
+      return;
+    }
+
     try {
       const counselorData = {
         ...counselorForm,
@@ -471,7 +476,7 @@ export default function AdminPage() {
           await fetchStats();
         }
       }
-      
+
       setCounselorForm({ name: '', year: '', bio: '', specializations: '', email: '', photo_url: '' });
       setShowCounselorForm(false);
     } catch (error) {
@@ -480,6 +485,7 @@ export default function AdminPage() {
   };
 
   const deleteCounselor = async (id: string) => {
+    if (!supabase) return;
     if (confirm('Are you sure you want to delete this counselor?')) {
       const { error } = await supabase.from('counselors').delete().eq('id', id);
       if (!error) {
