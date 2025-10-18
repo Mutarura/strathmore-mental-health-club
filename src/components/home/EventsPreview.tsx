@@ -13,6 +13,11 @@ export default function EventsPreview() {
   useEffect(() => {
     async function fetchEvents() {
       try {
+        if (!supabase) {
+          setLoading(false);
+          return;
+        }
+
         const { data, error } = await supabase
           .from('events')
           .select('*')
