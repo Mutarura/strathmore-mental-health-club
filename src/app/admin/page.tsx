@@ -640,8 +640,7 @@ export default function AdminPage() {
               { id: 'quotes', label: 'Quotes', icon: <ChatIcon className="w-5 h-5 mr-2" /> },
               { id: 'events', label: 'Events', icon: <CalendarIcon className="w-5 h-5 mr-2" /> },
               { id: 'resources', label: 'Resources', icon: <BookIcon className="w-5 h-5 mr-2" /> },
-              { id: 'counselors', label: 'Counselors', icon: <UserIcon className="w-5 h-5 mr-2" /> },
-              { id: 'leaders', label: 'Leaders', icon: <PeopleIcon className="w-5 h-5 mr-2" /> },
+              { id: 'clubcouncil', label: 'Club Council', icon: <PeopleIcon className="w-5 h-5 mr-2" /> },
               { id: 'about', label: 'About Content', icon: <DocumentIcon className="w-5 h-5 mr-2" /> },
               { id: 'footer', label: 'Footer Contact', icon: <EmailIcon className="w-5 h-5 mr-2" /> }
             ].map((tab) => (
