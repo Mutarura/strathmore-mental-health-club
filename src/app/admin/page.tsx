@@ -202,8 +202,7 @@ export default function AdminPage() {
       fetchQuotes();
       fetchEvents();
       fetchResources();
-      fetchCounselors();
-      fetchLeaders();
+      fetchClubCouncil();
       fetchAboutContent();
       fetchFooterContent();
     }
