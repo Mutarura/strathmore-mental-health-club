@@ -211,21 +211,19 @@ export default function AdminPage() {
   const fetchStats = async () => {
     if (!supabase) return;
     try {
-      const [eventsRes, resourcesRes, counselorsRes, quotesRes, leadersRes] = await Promise.all([
+      const [eventsRes, resourcesRes, quotesRes, clubCouncilRes] = await Promise.all([
         supabase.from('events').select('id', { count: 'exact' }),
         supabase.from('resources').select('id', { count: 'exact' }),
-        supabase.from('counselors').select('id', { count: 'exact' }),
         supabase.from('quotes').select('id', { count: 'exact' }),
-        supabase.from('leaders').select('id', { count: 'exact' })
+        supabase.from('club_council').select('id', { count: 'exact' })
       ]);
 
       setStats({
         totalEvents: eventsRes.count || 0,
         totalResources: resourcesRes.count || 0,
-        totalCounselors: counselorsRes.count || 0,
-        totalUsers: 0, // This would require admin access to auth.users
+        totalUsers: 0,
         totalQuotes: quotesRes.count || 0,
-        totalLeaders: leadersRes.count || 0
+        totalClubCouncil: clubCouncilRes.count || 0
       });
     } catch (error) {
       console.error('Error fetching stats:', error);
