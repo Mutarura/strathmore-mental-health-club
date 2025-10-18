@@ -5,6 +5,54 @@ import { supabase } from '../../lib/supabase';
 import type { Event } from '../../types/database.types';
 import { CalendarIcon, LocationIcon, LightbulbIcon, HeartIcon, PeopleIcon } from '../../components/icons';
 
+const DEFAULT_EVENTS: Event[] = [
+  {
+    id: '1',
+    title: 'Mental Health Awareness Week',
+    description: 'A week-long series of events focused on raising awareness about mental health issues among university students. Join us for seminars, discussions, panel talks with mental health professionals, and resource sharing sessions.',
+    date: new Date(Date.now() + 2 * 24 * 60 * 60 * 1000).toISOString(),
+    location: 'Strathmore University Main Campus - Multipurpose Hall',
+    image_url: null,
+    created_at: new Date().toISOString(),
+  },
+  {
+    id: '2',
+    title: 'Stress Management Workshop',
+    description: 'Learn effective techniques to manage academic stress and maintain well-being during exam periods. Expert facilitators will guide breathing exercises, progressive muscle relaxation, and mindfulness practices tailored for students.',
+    date: new Date(Date.now() + 9 * 24 * 60 * 60 * 1000).toISOString(),
+    location: 'Student Center, Room 301',
+    image_url: null,
+    created_at: new Date().toISOString(),
+  },
+  {
+    id: '3',
+    title: 'Peer Support Circle',
+    description: 'A safe, confidential space for students to share experiences and support one another. No judgment, just community care and understanding. Led by trained peer supporters from our club council.',
+    date: new Date(Date.now() + 16 * 24 * 60 * 60 * 1000).toISOString(),
+    location: 'Library Lounge, 3rd Floor',
+    image_url: null,
+    created_at: new Date().toISOString(),
+  },
+  {
+    id: '4',
+    title: 'Self-Care and Wellness Day',
+    description: 'Join us for a day dedicated to self-care activities including yoga, meditation, art therapy, and wellness talks. Bring yourself and leave feeling rejuvenated and supported.',
+    date: new Date(Date.now() + 23 * 24 * 60 * 60 * 1000).toISOString(),
+    location: 'Sports Complex - Wellness Center',
+    image_url: null,
+    created_at: new Date().toISOString(),
+  },
+  {
+    id: '5',
+    title: 'Navigating Academic Pressure',
+    description: 'A discussion panel featuring academics, counselors, and successful students sharing strategies on how to manage academic pressure while maintaining mental health and work-life balance.',
+    date: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString(),
+    location: 'Main Auditorium',
+    image_url: null,
+    created_at: new Date().toISOString(),
+  },
+];
+
 export default function EventsPage() {
   const [events, setEvents] = useState<Event[]>([]);
   const [loading, setLoading] = useState(true);
