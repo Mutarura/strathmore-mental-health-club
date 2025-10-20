@@ -158,6 +158,12 @@ export default function AdminPage() {
     if (!error) setFooterContent(data);
   };
 
+  const fetchTeamMembers = async () => {
+    if (!supabase) return;
+    const { data, error } = await supabase.from('team_members').select('*').order('created_at', { ascending: false });
+    if (!error) setTeamMembers(data || []);
+  };
+
   // Club Council CRUD operations
   const handleClubCouncilSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
