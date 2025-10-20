@@ -1355,39 +1355,39 @@ export default function AdminPage() {
                   </tr>
                 </thead>
                 <tbody className="bg-white divide-y divide-gray-200">
-                  {leaders.map((leader) => (
-                    <tr key={leader.id}>
+                  {clubCouncil.map((member) => (
+                    <tr key={member.id}>
                       <td className="px-6 py-4 whitespace-nowrap">
                         <div className="flex items-center">
-                          {leader.photo_url && (
+                          {member.photo_url && (
                             <div className="flex-shrink-0 h-10 w-10">
                               <Image
                                 className="h-10 w-10 rounded-full object-cover"
-                                src={leader.photo_url}
-                                alt={leader.name}
+                                src={member.photo_url}
+                                alt={member.name}
                                 width={40}
                                 height={40}
                               />
                             </div>
                           )}
-                          <div className={leader.photo_url ? "ml-4" : ""}>
-                            <div className="text-sm font-medium text-gray-900">{leader.name}</div>
-                            <div className="text-sm text-gray-500 max-w-xs truncate">{leader.bio}</div>
+                          <div className={member.photo_url ? "ml-4" : ""}>
+                            <div className="text-sm font-medium text-gray-900">{member.name}</div>
+                            <div className="text-sm text-gray-500 max-w-xs truncate">{member.bio}</div>
                           </div>
                         </div>
                       </td>
-                      <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{leader.role}</td>
-                      <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{leader.year}</td>
-                      <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{leader.email}</td>
+                      <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{member.role}</td>
+                      <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{member.year}</td>
+                      <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{member.email}</td>
                       <td className="px-6 py-4 whitespace-nowrap text-sm font-medium">
                         <button
-                          onClick={() => editItem(leader, 'leader')}
+                          onClick={() => editItem(member, 'clubcouncil')}
                           className="text-su-blue hover:text-blue-700 mr-4"
                         >
                           Edit
                         </button>
                         <button
-                          onClick={() => deleteLeader(leader.id)}
+                          onClick={() => deleteClubCouncilMember(member.id)}
                           className="text-red-600 hover:text-red-900"
                         >
                           Delete
