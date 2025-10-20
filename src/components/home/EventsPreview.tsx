@@ -101,16 +101,16 @@ export default function EventsPreview() {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
               {displayEvents.map((event) => (
                 <div key={event.id} className="bg-gray-50 rounded-lg overflow-hidden shadow-md">
-                  <div className="h-40 bg-gray-200 flex items-center justify-center">
+                  <div className="h-40 bg-white flex items-center justify-center">
                     {event.image_url ? (
-                      <img 
-                        src={event.image_url} 
-                        alt={event.title} 
+                      <img
+                        src={event.image_url}
+                        alt={event.title}
                         className="w-full h-full object-cover"
                       />
                     ) : (
-                      <div className="w-16 h-16 bg-su-blue bg-opacity-10 rounded-full flex items-center justify-center">
-                        <CalendarIcon className="w-8 h-8 text-su-blue" />
+                      <div className="w-20 h-20 bg-su-blue rounded-full flex items-center justify-center shadow-md">
+                        <CalendarIcon className="w-10 h-10 text-white" />
                       </div>
                     )}
                   </div>
