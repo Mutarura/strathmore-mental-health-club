@@ -199,9 +199,9 @@ export default function AboutPage() {
         )}
 
         {/* Contact Section */}
-        <div className="bg-gradient-to-r from-su-red to-red-700 text-white py-16 rounded-lg text-center mb-12">
+        <div className="bg-su-red text-white py-16 rounded-lg text-center mb-12">
           <h2 className="text-3xl font-bold mb-4">Get Involved</h2>
-          <p className="text-lg text-red-50 max-w-2xl mx-auto mb-8">
+          <p className="text-lg text-white/90 max-w-2xl mx-auto mb-8">
             Interested in joining our team or volunteering? We're always looking for passionate students to help us make a difference.
           </p>
           <a
