@@ -60,6 +60,7 @@ export default function AdminPage() {
   const [showEventForm, setShowEventForm] = useState(false);
   const [showResourceForm, setShowResourceForm] = useState(false);
   const [showClubCouncilForm, setShowClubCouncilForm] = useState(false);
+  const [showTeamMemberForm, setShowTeamMemberForm] = useState(false);
 
   // Form data states
   const [quoteForm, setQuoteForm] = useState({ text: '', author: '' });
