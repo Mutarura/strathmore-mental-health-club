@@ -86,6 +86,14 @@ export default function AdminPage() {
     linkedin_url: '',
     photo_url: ''
   });
+  const [teamMemberForm, setTeamMemberForm] = useState({
+    name: '',
+    role: '',
+    bio: '',
+    email: '',
+    linkedin_url: '',
+    photo_url: ''
+  });
 
   // Editing state
   const [editingItem, setEditingItem] = useState<any>(null);
