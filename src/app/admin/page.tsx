@@ -707,13 +707,14 @@ export default function AdminPage() {
 
         {/* Navigation Tabs */}
         <div className="border-b border-gray-200 mb-8">
-          <nav className="-mb-px flex space-x-8">
+          <nav className="-mb-px flex space-x-8 overflow-x-auto">
             {[
               { id: 'dashboard', label: 'Dashboard', icon: <HomeIcon className="w-5 h-5 mr-2" /> },
               { id: 'quotes', label: 'Quotes', icon: <ChatIcon className="w-5 h-5 mr-2" /> },
               { id: 'events', label: 'Events', icon: <CalendarIcon className="w-5 h-5 mr-2" /> },
               { id: 'resources', label: 'Resources', icon: <BookIcon className="w-5 h-5 mr-2" /> },
               { id: 'clubcouncil', label: 'Club Council', icon: <PeopleIcon className="w-5 h-5 mr-2" /> },
+              { id: 'team', label: 'Team Members', icon: <UserIcon className="w-5 h-5 mr-2" /> },
               { id: 'about', label: 'About Content', icon: <DocumentIcon className="w-5 h-5 mr-2" /> },
               { id: 'footer', label: 'Footer Contact', icon: <EmailIcon className="w-5 h-5 mr-2" /> }
             ].map((tab) => (
