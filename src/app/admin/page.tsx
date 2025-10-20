@@ -51,6 +51,7 @@ export default function AdminPage() {
   const [events, setEvents] = useState<Event[]>([]);
   const [resources, setResources] = useState<Resource[]>([]);
   const [clubCouncil, setClubCouncil] = useState<ClubCouncilMember[]>([]);
+  const [teamMembers, setTeamMembers] = useState<any[]>([]);
   const [aboutContent, setAboutContent] = useState<AboutContent | null>(null);
   const [footerContent, setFooterContent] = useState<Footer | null>(null);
 
