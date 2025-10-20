@@ -21,10 +21,10 @@ export default function Hero() {
                 See Events
               </Link>
               <Link
-                href="/peer-support"
+                href="/resources"
                 className="bg-white hover:bg-gray-100 text-su-blue font-bold py-3 px-6 rounded-lg transition duration-300 text-center"
               >
-                Meet Peer Support
+                Explore Resources
               </Link>
             </div>
           </div>
