@@ -12,6 +12,11 @@ export default function Footer() {
   useEffect(() => {
     async function fetchFooterData() {
       try {
+        if (!supabase) {
+          setLoading(false);
+          return;
+        }
+
         const { data, error } = await supabase
           .from('footer')
           .select('*')

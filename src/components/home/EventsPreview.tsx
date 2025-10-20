@@ -13,6 +13,11 @@ export default function EventsPreview() {
   useEffect(() => {
     async function fetchEvents() {
       try {
+        if (!supabase) {
+          setLoading(false);
+          return;
+        }
+
         const { data, error } = await supabase
           .from('events')
           .select('*')
@@ -39,17 +44,25 @@ export default function EventsPreview() {
     {
       id: 1,
       title: "Mental Health Awareness Week",
-      description: "A week-long series of events focused on raising awareness about mental health issues among university students.",
-      date: new Date().toISOString(),
-      location: "Strathmore University Main Campus",
+      description: "A week-long series of events focused on raising awareness about mental health issues among university students. Join us for seminars, discussions, and resource sharing.",
+      date: new Date(Date.now() + 2 * 24 * 60 * 60 * 1000).toISOString(),
+      location: "Strathmore University Main Campus - Multipurpose Hall",
       image_url: null,
     },
     {
       id: 2,
       title: "Stress Management Workshop",
-      description: "Learn effective techniques to manage academic stress and maintain well-being during exam periods.",
-      date: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString(),
+      description: "Learn effective techniques to manage academic stress and maintain well-being during exam periods. Expert facilitators will guide breathing exercises and mindfulness practices.",
+      date: new Date(Date.now() + 9 * 24 * 60 * 60 * 1000).toISOString(),
       location: "Student Center, Room 301",
+      image_url: null,
+    },
+    {
+      id: 3,
+      title: "Peer Support Circle",
+      description: "A safe, confidential space for students to share experiences and support one another. No judgment, just community care and understanding.",
+      date: new Date(Date.now() + 16 * 24 * 60 * 60 * 1000).toISOString(),
+      location: "Library Lounge, 3rd Floor",
       image_url: null,
     },
   ];
@@ -88,16 +101,16 @@ export default function EventsPreview() {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
               {displayEvents.map((event) => (
                 <div key={event.id} className="bg-gray-50 rounded-lg overflow-hidden shadow-md">
-                  <div className="h-40 bg-gray-200 flex items-center justify-center">
+                  <div className="h-40 bg-white flex items-center justify-center">
                     {event.image_url ? (
-                      <img 
-                        src={event.image_url} 
-                        alt={event.title} 
+                      <img
+                        src={event.image_url}
+                        alt={event.title}
                         className="w-full h-full object-cover"
                       />
                     ) : (
-                      <div className="w-16 h-16 bg-su-blue bg-opacity-10 rounded-full flex items-center justify-center">
-                        <CalendarIcon className="w-8 h-8 text-su-blue" />
+                      <div className="w-20 h-20 bg-su-blue rounded-full flex items-center justify-center shadow-md">
+                        <CalendarIcon className="w-10 h-10 text-white" />
                       </div>
                     )}
                   </div>

@@ -6,6 +6,73 @@ import Image from 'next/image';
 import type { Resource } from '../../types/database.types';
 import { BookIcon, DocumentIcon } from '../../components/icons';
 
+const DEFAULT_RESOURCES: Resource[] = [
+  {
+    id: '1',
+    title: 'Understanding Anxiety Disorders: Symptoms and Treatment',
+    category: 'Guide',
+    description: 'Learn about different types of anxiety disorders, how to recognize symptoms, and evidence-based treatment approaches including CBT and mindfulness techniques.',
+    url_or_storage_path: 'https://www.nami.org/Get-Involved/Awareness-Events/Mental-Illness-Awareness-Week',
+    created_at: new Date().toISOString(),
+  },
+  {
+    id: '2',
+    title: 'The Science Behind Sleep and Mental Health',
+    category: 'Article',
+    description: 'Discover why sleep is crucial for mental health and learn science-backed strategies for improving sleep quality, reducing insomnia, and managing sleep disorders.',
+    url_or_storage_path: 'https://www.sleepfoundation.org/mental-health',
+    created_at: new Date().toISOString(),
+  },
+  {
+    id: '3',
+    title: 'Mindfulness Meditation for Stress Relief',
+    category: 'Guide',
+    description: 'Step-by-step guide to practicing mindfulness meditation, with practical exercises designed for students, professionals, and anyone managing daily stress.',
+    url_or_storage_path: 'https://www.mindful.org/meditation/mindfulness-getting-started/',
+    created_at: new Date().toISOString(),
+  },
+  {
+    id: '4',
+    title: 'Building Resilience and Coping Skills',
+    category: 'Article',
+    description: 'Develop emotional resilience through proven techniques like reframing thoughts, building support networks, and practicing self-compassion during difficult times.',
+    url_or_storage_path: 'https://www.psychologytoday.com/us/basics/resilience',
+    created_at: new Date().toISOString(),
+  },
+  {
+    id: '5',
+    title: 'Depression: Recognition and Recovery Pathways',
+    category: 'Guide',
+    description: 'Comprehensive information on depression symptoms, how to seek professional help, available treatments including therapy and medication options, and self-care strategies.',
+    url_or_storage_path: 'https://www.samhsa.gov/mental-health',
+    created_at: new Date().toISOString(),
+  },
+  {
+    id: '6',
+    title: 'Time Management and Work-Life Balance',
+    category: 'Article',
+    description: 'Practical time management strategies for students and professionals to balance responsibilities, reduce overwhelm, and maintain mental wellbeing while achieving goals.',
+    url_or_storage_path: 'https://www.mindful.org/how-to-make-your-to-do-list-work-for-your-wellbeing/',
+    created_at: new Date().toISOString(),
+  },
+  {
+    id: '7',
+    title: 'Recognizing and Managing Stress',
+    category: 'Guide',
+    description: 'Learn to identify stress triggers, understand the physical and emotional effects of chronic stress, and implement healthy coping mechanisms for better mental health.',
+    url_or_storage_path: 'https://www.apa.org/topics/stress',
+    created_at: new Date().toISOString(),
+  },
+  {
+    id: '8',
+    title: 'Social Connections and Mental Wellbeing',
+    category: 'Article',
+    description: 'Explore how meaningful relationships and social connections reduce anxiety and depression, combat loneliness, and contribute to overall mental health and happiness.',
+    url_or_storage_path: 'https://www.mentalhealthamerica.net/conditions/social-health-and-mental-health',
+    created_at: new Date().toISOString(),
+  },
+];
+
 export default function ResourcesPage() {
   const [resources, setResources] = useState<Resource[]>([]);
   const [loading, setLoading] = useState(true);
@@ -16,6 +83,12 @@ export default function ResourcesPage() {
 
   const fetchResources = async () => {
     try {
+      if (!supabase) {
+        setResources(DEFAULT_RESOURCES);
+        setLoading(false);
+        return;
+      }
+
       const { data, error } = await supabase
         .from('resources')
         .select('*')
@@ -23,11 +96,13 @@ export default function ResourcesPage() {
 
       if (error) {
         console.error('Error fetching resources:', error);
+        setResources(DEFAULT_RESOURCES);
       } else {
-        setResources(data || []);
+        setResources(data && data.length > 0 ? data : DEFAULT_RESOURCES);
       }
     } catch (error) {
       console.error('Error:', error);
+      setResources(DEFAULT_RESOURCES);
     } finally {
       setLoading(false);
     }
@@ -91,9 +166,20 @@ export default function ResourcesPage() {
                 </div>
                 <h3 className="text-xl font-bold text-gray-900 mb-3">{resource.title}</h3>
                 <p className="text-gray-600 mb-6 leading-relaxed">{resource.description}</p>
-                <button className="w-full bg-su-blue text-white py-3 px-6 rounded-md hover:bg-blue-700 transition-colors font-medium">
-                  Read Article
-                </button>
+                {resource.url_or_storage_path ? (
+                  <a
+                    href={resource.url_or_storage_path}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full bg-su-blue text-white py-3 px-6 rounded-md hover:bg-blue-700 transition-colors font-medium inline-block text-center"
+                  >
+                    Read Article
+                  </a>
+                ) : (
+                  <button disabled className="w-full bg-gray-400 text-white py-3 px-6 rounded-md cursor-not-allowed font-medium">
+                    Coming Soon
+                  </button>
+                )}
               </div>
             </div>
           ))}
