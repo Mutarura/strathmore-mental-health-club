@@ -211,6 +211,51 @@ export default function AdminPage() {
     }
   };
 
+  // Team Members CRUD operations
+  const handleTeamMemberSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!supabase) {
+      setMessage('Database not configured');
+      return;
+    }
+
+    try {
+      if (editingItem) {
+        const { error } = await supabase
+          .from('team_members')
+          .update(teamMemberForm)
+          .eq('id', editingItem.id);
+        if (!error) {
+          setMessage('Team member updated successfully!');
+          setEditingItem(null);
+          await fetchTeamMembers();
+        }
+      } else {
+        const { data, error } = await supabase.from('team_members').insert([teamMemberForm]).select();
+        if (!error && data) {
+          setTeamMembers([data[0], ...teamMembers]);
+          setMessage('Team member added successfully!');
+        }
+      }
+
+      setTeamMemberForm({ name: '', role: '', bio: '', email: '', linkedin_url: '', photo_url: '' });
+      setShowTeamMemberForm(false);
+    } catch (error) {
+      setMessage('Error saving team member');
+    }
+  };
+
+  const deleteTeamMember = async (id: string) => {
+    if (!supabase) return;
+    if (confirm('Are you sure you want to delete this team member?')) {
+      const { error } = await supabase.from('team_members').delete().eq('id', id);
+      if (!error) {
+        setMessage('Team member deleted successfully!');
+        fetchTeamMembers();
+      }
+    }
+  };
+
   // Load data when user is authenticated
   useEffect(() => {
     if (user) {
