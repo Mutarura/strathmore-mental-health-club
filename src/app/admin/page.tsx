@@ -1401,6 +1401,181 @@ export default function AdminPage() {
           </div>
         )}
 
+        {/* Team Members Tab */}
+        {activeTab === 'team' && (
+          <div>
+            <div className="flex justify-between items-center mb-6">
+              <h2 className="text-2xl font-bold text-gray-900">Manage Team Members</h2>
+              <button
+                onClick={() => {
+                  setShowTeamMemberForm(true);
+                  setEditingItem(null);
+                  setTeamMemberForm({ name: '', role: '', bio: '', email: '', linkedin_url: '', photo_url: '' });
+                }}
+                className="bg-su-blue text-white px-4 py-2 rounded-md hover:bg-blue-700"
+              >
+                Add New Team Member
+              </button>
+            </div>
+
+            {showTeamMemberForm && (
+              <div className="bg-white rounded-lg shadow-md p-6 mb-6">
+                <h3 className="text-lg font-semibold mb-4">
+                  {editingItem ? 'Edit Team Member' : 'Add New Team Member'}
+                </h3>
+                <form onSubmit={handleTeamMemberSubmit} className="space-y-4">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 mb-1">Name</label>
+                      <input
+                        type="text"
+                        required
+                        value={teamMemberForm.name}
+                        onChange={(e) => setTeamMemberForm({ ...teamMemberForm, name: e.target.value })}
+                        className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-su-blue text-gray-900 bg-white"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 mb-1">Role</label>
+                      <input
+                        type="text"
+                        required
+                        value={teamMemberForm.role}
+                        onChange={(e) => setTeamMemberForm({ ...teamMemberForm, role: e.target.value })}
+                        className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-su-blue text-gray-900 bg-white"
+                        placeholder="e.g., President, Treasurer, Counselor"
+                      />
+                    </div>
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                    <input
+                      type="email"
+                      required
+                      value={teamMemberForm.email}
+                      onChange={(e) => setTeamMemberForm({ ...teamMemberForm, email: e.target.value })}
+                      className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-su-blue text-gray-900 bg-white"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-1">Bio</label>
+                    <textarea
+                      required
+                      value={teamMemberForm.bio}
+                      onChange={(e) => setTeamMemberForm({ ...teamMemberForm, bio: e.target.value })}
+                      className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-su-blue text-gray-900 bg-white"
+                      rows={4}
+                      placeholder="Brief biography"
+                    />
+                  </div>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 mb-1">LinkedIn URL (Optional)</label>
+                      <input
+                        type="url"
+                        value={teamMemberForm.linkedin_url}
+                        onChange={(e) => setTeamMemberForm({ ...teamMemberForm, linkedin_url: e.target.value })}
+                        className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-su-blue text-gray-900 bg-white"
+                        placeholder="https://linkedin.com/in/username"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 mb-1">Photo URL (Optional)</label>
+                      <input
+                        type="url"
+                        value={teamMemberForm.photo_url}
+                        onChange={(e) => setTeamMemberForm({ ...teamMemberForm, photo_url: e.target.value })}
+                        className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-su-blue text-gray-900 bg-white"
+                        placeholder="https://example.com/photo.jpg"
+                      />
+                    </div>
+                  </div>
+                  <div className="flex space-x-4">
+                    <button
+                      type="submit"
+                      className="bg-su-blue text-white px-4 py-2 rounded-md hover:bg-blue-700"
+                    >
+                      {editingItem ? 'Update Member' : 'Add Member'}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setShowTeamMemberForm(false);
+                        setEditingItem(null);
+                      }}
+                      className="bg-gray-300 text-gray-700 px-4 py-2 rounded-md hover:bg-gray-400"
+                    >
+                      Cancel
+                    </button>
+                  </div>
+                </form>
+              </div>
+            )}
+
+            <div className="bg-white rounded-lg shadow-md overflow-hidden">
+              <table className="min-w-full divide-y divide-gray-200">
+                <thead className="bg-gray-50">
+                  <tr>
+                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                      Name
+                    </th>
+                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                      Role
+                    </th>
+                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                      Email
+                    </th>
+                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                      Actions
+                    </th>
+                  </tr>
+                </thead>
+                <tbody className="bg-white divide-y divide-gray-200">
+                  {teamMembers.map((member) => (
+                    <tr key={member.id}>
+                      <td className="px-6 py-4 whitespace-nowrap">
+                        <div className="flex items-center">
+                          {member.photo_url && (
+                            <div className="flex-shrink-0 h-10 w-10">
+                              <Image
+                                className="h-10 w-10 rounded-full object-cover"
+                                src={member.photo_url}
+                                alt={member.name}
+                                width={40}
+                                height={40}
+                              />
+                            </div>
+                          )}
+                          <div className={member.photo_url ? "ml-4" : ""}>
+                            <div className="text-sm font-medium text-gray-900">{member.name}</div>
+                            <div className="text-sm text-gray-500 max-w-xs truncate">{member.bio}</div>
+                          </div>
+                        </div>
+                      </td>
+                      <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{member.role}</td>
+                      <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{member.email}</td>
+                      <td className="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                        <button
+                          onClick={() => editItem(member, 'team')}
+                          className="text-su-blue hover:text-blue-700 mr-4"
+                        >
+                          Edit
+                        </button>
+                        <button
+                          onClick={() => deleteTeamMember(member.id)}
+                          className="text-red-600 hover:text-red-900"
+                        >
+                          Delete
+                        </button>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        )}
+
         {/* Footer Contact Tab */}
         {activeTab === 'footer' && (
           <div>
