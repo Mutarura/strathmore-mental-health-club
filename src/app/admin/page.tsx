@@ -595,6 +595,17 @@ export default function AdminPage() {
         });
         setShowClubCouncilForm(true);
         break;
+      case 'team':
+        setTeamMemberForm({
+          name: item.name,
+          role: item.role,
+          bio: item.bio,
+          email: item.email,
+          linkedin_url: item.linkedin_url || '',
+          photo_url: item.photo_url || ''
+        });
+        setShowTeamMemberForm(true);
+        break;
     }
   };
 
