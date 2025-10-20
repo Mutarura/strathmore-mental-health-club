@@ -166,9 +166,20 @@ export default function ResourcesPage() {
                 </div>
                 <h3 className="text-xl font-bold text-gray-900 mb-3">{resource.title}</h3>
                 <p className="text-gray-600 mb-6 leading-relaxed">{resource.description}</p>
-                <button className="w-full bg-su-blue text-white py-3 px-6 rounded-md hover:bg-blue-700 transition-colors font-medium">
-                  Read Article
-                </button>
+                {resource.url_or_storage_path ? (
+                  <a
+                    href={resource.url_or_storage_path}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full bg-su-blue text-white py-3 px-6 rounded-md hover:bg-blue-700 transition-colors font-medium inline-block text-center"
+                  >
+                    Read Article
+                  </a>
+                ) : (
+                  <button disabled className="w-full bg-gray-400 text-white py-3 px-6 rounded-md cursor-not-allowed font-medium">
+                    Coming Soon
+                  </button>
+                )}
               </div>
             </div>
           ))}
